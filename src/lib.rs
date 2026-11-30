@@ -8,8 +8,11 @@ use std::sync::LazyLock;
 #[non_exhaustive]
 pub struct Crawler {
     pub pattern: String,
+    /// Empty when the upstream entry has no description.
+    #[serde(default)]
     pub description: String,
     pub url: Option<String>,
+    #[serde(default)]
     pub tags: Vec<String>,
 }
 
